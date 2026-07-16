@@ -7,7 +7,7 @@ from stripe._list_object import ListObject
 from stripe._listable_api_resource import ListableAPIResource
 from stripe._stripe_object import StripeObject, UntypedStripeObject
 from stripe._util import class_method_variant, sanitize_id
-from typing import ClassVar, List, Optional, cast, overload
+from typing import ClassVar, List, Optional, Union, cast, overload
 from typing_extensions import Literal, Unpack, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -40,7 +40,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
             """
             Limit the scope of the alert to this customer ID
             """
-            type: Literal["customer", "tenant"]
+            type: Union[Literal["customer", "tenant"], str]
 
         class Lte(StripeObject):
             class CustomPricingUnit(StripeObject):
@@ -97,7 +97,9 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
                 A positive integer representing the amount.
                 """
 
-            balance_type: Literal["custom_pricing_unit", "monetary"]
+            balance_type: Union[
+                Literal["custom_pricing_unit", "monetary"], str
+            ]
             """
             The type of this balance. We currently only support `monetary` amounts.
             """
@@ -199,7 +201,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
             """
             The custom pricing unit amount. Present when type is `custom_pricing_unit`.
             """
-            type: Literal["amount", "custom_pricing_unit"]
+            type: Union[Literal["amount", "custom_pricing_unit"], str]
             """
             The type of the threshold amount.
             """
@@ -217,7 +219,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         Filters to scope the spend calculation.
         """
         group_by: Optional[
-            Literal["billing_cadence", "pricing_plan_subscription"]
+            Union[Literal["billing_cadence", "pricing_plan_subscription"], str]
         ]
         """
         Defines the granularity of spend aggregation.
@@ -254,8 +256,11 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         """
         _inner_class_types = {"filters": Filter}
 
-    alert_type: Literal[
-        "credit_balance_threshold", "spend_threshold", "usage_threshold"
+    alert_type: Union[
+        Literal[
+            "credit_balance_threshold", "spend_threshold", "usage_threshold"
+        ],
+        str,
     ]
     """
     Defines the type of the alert.
@@ -280,7 +285,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
     """
     Encapsulates the alert's configuration to monitor spend on pricing plan subscriptions.
     """
-    status: Optional[Literal["active", "archived", "inactive"]]
+    status: Optional[Union[Literal["active", "archived", "inactive"], str]]
     """
     Status of the alert. This can be active, inactive or archived.
     """

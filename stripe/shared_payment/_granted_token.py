@@ -5,7 +5,7 @@ from stripe._expandable_field import ExpandableField
 from stripe._stripe_object import StripeObject, UntypedStripeObject
 from stripe._test_helpers import APIResourceTestHelpers
 from stripe._util import class_method_variant, sanitize_id
-from typing import ClassVar, List, Optional, cast, overload
+from typing import ClassVar, List, Optional, Union, cast, overload
 from typing_extensions import Literal, Type, Unpack, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -490,8 +490,11 @@ class GrantedToken(APIResource["GrantedToken"]):
                 """
 
             class Wallet(StripeObject):
-                type: Literal[
-                    "apple_pay", "google_pay", "samsung_pay", "unknown"
+                type: Union[
+                    Literal[
+                        "apple_pay", "google_pay", "samsung_pay", "unknown"
+                    ],
+                    str,
                 ]
                 """
                 The type of mobile wallet, one of `apple_pay`, `google_pay`, `samsung_pay`, or `unknown`.
@@ -560,12 +563,15 @@ class GrantedToken(APIResource["GrantedToken"]):
             The languages that the issuing bank recommends using for localizing any customer-facing text, as read from the card. Referenced from EMV tag 5F2D, data encoded on the card's chip.
             """
             read_method: Optional[
-                Literal[
-                    "contact_emv",
-                    "contactless_emv",
-                    "contactless_magstripe_mode",
-                    "magnetic_stripe_fallback",
-                    "magnetic_stripe_track2",
+                Union[
+                    Literal[
+                        "contact_emv",
+                        "contactless_emv",
+                        "contactless_magstripe_mode",
+                        "magnetic_stripe_fallback",
+                        "magnetic_stripe_track2",
+                    ],
+                    str,
                 ]
             ]
             """
@@ -699,7 +705,9 @@ class GrantedToken(APIResource["GrantedToken"]):
             pass
 
         class IdBankTransfer(StripeObject):
-            bank: Optional[Literal["bca", "bni", "bri", "cimb", "permata"]]
+            bank: Optional[
+                Union[Literal["bca", "bni", "bri", "cimb", "permata"], str]
+            ]
             bank_code: Optional[str]
             bank_name: Optional[str]
             display_name: Optional[str]
@@ -827,12 +835,15 @@ class GrantedToken(APIResource["GrantedToken"]):
             The languages that the issuing bank recommends using for localizing any customer-facing text, as read from the card. Referenced from EMV tag 5F2D, data encoded on the card's chip.
             """
             read_method: Optional[
-                Literal[
-                    "contact_emv",
-                    "contactless_emv",
-                    "contactless_magstripe_mode",
-                    "magnetic_stripe_fallback",
-                    "magnetic_stripe_track2",
+                Union[
+                    Literal[
+                        "contact_emv",
+                        "contactless_emv",
+                        "contactless_magstripe_mode",
+                        "magnetic_stripe_fallback",
+                        "magnetic_stripe_track2",
+                    ],
+                    str,
                 ]
             ]
             """
@@ -869,29 +880,32 @@ class GrantedToken(APIResource["GrantedToken"]):
 
         class KrCard(StripeObject):
             brand: Optional[
-                Literal[
-                    "bc",
-                    "citi",
-                    "hana",
-                    "hyundai",
-                    "jeju",
-                    "jeonbuk",
-                    "kakaobank",
-                    "kbank",
-                    "kdbbank",
-                    "kookmin",
-                    "kwangju",
-                    "lotte",
-                    "mg",
-                    "nh",
-                    "post",
-                    "samsung",
-                    "savingsbank",
-                    "shinhan",
-                    "shinhyup",
-                    "suhyup",
-                    "tossbank",
-                    "woori",
+                Union[
+                    Literal[
+                        "bc",
+                        "citi",
+                        "hana",
+                        "hyundai",
+                        "jeju",
+                        "jeonbuk",
+                        "kakaobank",
+                        "kbank",
+                        "kdbbank",
+                        "kookmin",
+                        "kwangju",
+                        "lotte",
+                        "mg",
+                        "nh",
+                        "post",
+                        "samsung",
+                        "savingsbank",
+                        "shinhan",
+                        "shinhyup",
+                        "suhyup",
+                        "tossbank",
+                        "woori",
+                    ],
+                    str,
                 ]
             ]
             """
@@ -926,7 +940,7 @@ class GrantedToken(APIResource["GrantedToken"]):
             """
             Uniquely identifies this particular Naver Pay account. You can use this attribute to check whether two Naver Pay accounts are the same.
             """
-            funding: Literal["card", "points"]
+            funding: Union[Literal["card", "points"], str]
             """
             Whether to fund this transaction with Naver Pay points or a card.
             """
@@ -962,33 +976,36 @@ class GrantedToken(APIResource["GrantedToken"]):
 
         class P24(StripeObject):
             bank: Optional[
-                Literal[
-                    "alior_bank",
-                    "bank_millennium",
-                    "bank_nowy_bfg_sa",
-                    "bank_pekao_sa",
-                    "banki_spbdzielcze",
-                    "blik",
-                    "bnp_paribas",
-                    "boz",
-                    "citi_handlowy",
-                    "credit_agricole",
-                    "envelobank",
-                    "etransfer_pocztowy24",
-                    "getin_bank",
-                    "ideabank",
-                    "ing",
-                    "inteligo",
-                    "mbank_mtransfer",
-                    "nest_przelew",
-                    "noble_pay",
-                    "pbac_z_ipko",
-                    "plus_bank",
-                    "santander_przelew24",
-                    "tmobile_usbugi_bankowe",
-                    "toyota_bank",
-                    "velobank",
-                    "volkswagen_bank",
+                Union[
+                    Literal[
+                        "alior_bank",
+                        "bank_millennium",
+                        "bank_nowy_bfg_sa",
+                        "bank_pekao_sa",
+                        "banki_spbdzielcze",
+                        "blik",
+                        "bnp_paribas",
+                        "boz",
+                        "citi_handlowy",
+                        "credit_agricole",
+                        "envelobank",
+                        "etransfer_pocztowy24",
+                        "getin_bank",
+                        "ideabank",
+                        "ing",
+                        "inteligo",
+                        "mbank_mtransfer",
+                        "nest_przelew",
+                        "noble_pay",
+                        "pbac_z_ipko",
+                        "plus_bank",
+                        "santander_przelew24",
+                        "tmobile_usbugi_bankowe",
+                        "toyota_bank",
+                        "velobank",
+                        "volkswagen_bank",
+                    ],
+                    str,
                 ]
             ]
             """
@@ -1175,33 +1192,39 @@ class GrantedToken(APIResource["GrantedToken"]):
             class StatusDetails(StripeObject):
                 class Blocked(StripeObject):
                     network_code: Optional[
-                        Literal[
-                            "R02",
-                            "R03",
-                            "R04",
-                            "R05",
-                            "R07",
-                            "R08",
-                            "R10",
-                            "R11",
-                            "R16",
-                            "R20",
-                            "R29",
-                            "R31",
+                        Union[
+                            Literal[
+                                "R02",
+                                "R03",
+                                "R04",
+                                "R05",
+                                "R07",
+                                "R08",
+                                "R10",
+                                "R11",
+                                "R16",
+                                "R20",
+                                "R29",
+                                "R31",
+                            ],
+                            str,
                         ]
                     ]
                     """
                     The ACH network code that resulted in this block.
                     """
                     reason: Optional[
-                        Literal[
-                            "bank_account_closed",
-                            "bank_account_frozen",
-                            "bank_account_invalid_details",
-                            "bank_account_restricted",
-                            "bank_account_unusable",
-                            "debit_not_authorized",
-                            "tokenized_account_number_deactivated",
+                        Union[
+                            Literal[
+                                "bank_account_closed",
+                                "bank_account_frozen",
+                                "bank_account_invalid_details",
+                                "bank_account_restricted",
+                                "bank_account_unusable",
+                                "debit_not_authorized",
+                                "tokenized_account_number_deactivated",
+                            ],
+                            str,
                         ]
                     ]
                     """
@@ -1211,7 +1234,9 @@ class GrantedToken(APIResource["GrantedToken"]):
                 blocked: Optional[Blocked]
                 _inner_class_types = {"blocked": Blocked}
 
-            account_holder_type: Optional[Literal["company", "individual"]]
+            account_holder_type: Optional[
+                Union[Literal["company", "individual"], str]
+            ]
             """
             Account holder type: individual or company.
             """
@@ -1219,7 +1244,7 @@ class GrantedToken(APIResource["GrantedToken"]):
             """
             Account number of the bank account.
             """
-            account_type: Optional[Literal["checking", "savings"]]
+            account_type: Optional[Union[Literal["checking", "savings"], str]]
             """
             Account type: checkings or savings. Defaults to checking if omitted.
             """
@@ -1327,73 +1352,76 @@ class GrantedToken(APIResource["GrantedToken"]):
         swish: Optional[Swish]
         tamara: Optional[Tamara]
         twint: Optional[Twint]
-        type: Literal[
-            "acss_debit",
-            "affirm",
-            "afterpay_clearpay",
-            "alipay",
-            "alma",
-            "amazon_pay",
-            "au_becs_debit",
-            "bacs_debit",
-            "bancontact",
-            "billie",
-            "bizum",
-            "blik",
-            "boleto",
-            "card",
-            "card_present",
-            "cashapp",
-            "crypto",
-            "custom",
-            "customer_balance",
-            "eps",
-            "fpx",
-            "gift_card",
-            "giropay",
-            "gopay",
-            "grabpay",
-            "id_bank_transfer",
-            "ideal",
-            "interac_present",
-            "kakao_pay",
-            "klarna",
-            "konbini",
-            "kr_card",
-            "link",
-            "mb_way",
-            "mobilepay",
-            "multibanco",
-            "naver_pay",
-            "nz_bank_account",
-            "oxxo",
-            "p24",
-            "pay_by_bank",
-            "payco",
-            "paynow",
-            "paypal",
-            "paypay",
-            "payto",
-            "pix",
-            "promptpay",
-            "qris",
-            "rechnung",
-            "revolut_pay",
-            "samsung_pay",
-            "satispay",
-            "scalapay",
-            "sepa_debit",
-            "shopeepay",
-            "sofort",
-            "stripe_balance",
-            "sunbit",
-            "swish",
-            "tamara",
-            "twint",
-            "upi",
-            "us_bank_account",
-            "wechat_pay",
-            "zip",
+        type: Union[
+            Literal[
+                "acss_debit",
+                "affirm",
+                "afterpay_clearpay",
+                "alipay",
+                "alma",
+                "amazon_pay",
+                "au_becs_debit",
+                "bacs_debit",
+                "bancontact",
+                "billie",
+                "bizum",
+                "blik",
+                "boleto",
+                "card",
+                "card_present",
+                "cashapp",
+                "crypto",
+                "custom",
+                "customer_balance",
+                "eps",
+                "fpx",
+                "gift_card",
+                "giropay",
+                "gopay",
+                "grabpay",
+                "id_bank_transfer",
+                "ideal",
+                "interac_present",
+                "kakao_pay",
+                "klarna",
+                "konbini",
+                "kr_card",
+                "link",
+                "mb_way",
+                "mobilepay",
+                "multibanco",
+                "naver_pay",
+                "nz_bank_account",
+                "oxxo",
+                "p24",
+                "pay_by_bank",
+                "payco",
+                "paynow",
+                "paypal",
+                "paypay",
+                "payto",
+                "pix",
+                "promptpay",
+                "qris",
+                "rechnung",
+                "revolut_pay",
+                "samsung_pay",
+                "satispay",
+                "scalapay",
+                "sepa_debit",
+                "shopeepay",
+                "sofort",
+                "stripe_balance",
+                "sunbit",
+                "swish",
+                "tamara",
+                "twint",
+                "upi",
+                "us_bank_account",
+                "wechat_pay",
+                "zip",
+            ],
+            str,
         ]
         """
         The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
@@ -1587,7 +1615,9 @@ class GrantedToken(APIResource["GrantedToken"]):
         """
         Max amount that can be captured using this SharedPaymentToken.
         """
-        recurring_interval: Optional[Literal["month", "week", "year"]]
+        recurring_interval: Optional[
+            Union[Literal["month", "week", "year"], str]
+        ]
         """
         The recurring interval at which the shared payment token's amount usage restrictions reset.
         """
@@ -1605,7 +1635,7 @@ class GrantedToken(APIResource["GrantedToken"]):
     Time at which this SharedPaymentGrantedToken expires and can no longer be used to confirm a PaymentIntent.
     """
     deactivated_reason: Optional[
-        Literal["consumed", "expired", "resolved", "revoked"]
+        Union[Literal["consumed", "expired", "resolved", "revoked"], str]
     ]
     """
     The reason why the SharedPaymentGrantedToken has been deactivated.
